@@ -121,6 +121,15 @@ test("pushes values and preserves array holes when removing values", () => {
   expect(store.getValue("tags")).toEqual([null, "two"]);
 });
 
+test("removeValue ignores out-of-bounds indices without growing the array", () => {
+  const store = createFormStore({ defaultValues: { tags: ["A", "B"] } });
+
+  store.removeValue("tags", 2);
+  store.removeValue("tags", -1);
+
+  expect(store.getValue("tags")).toEqual(["A", "B"]);
+});
+
 test("names coerce to their dot-joined path and ignore other symbols", () => {
   const store = createFormStore({ defaultValues: { user: { name: "" } } });
   const { names } = store;

@@ -377,6 +377,9 @@ export function createFormStore(props: FormStoreProps = {}): FormStore {
     removeValue: (name, index) =>
       form.setState("values", (values) => {
         const array = get(values, name, [] as unknown[]);
+        if (!Array.isArray(array) || index < 0 || index >= array.length) {
+          return values;
+        }
         return set(values, name, [
           ...array.slice(0, index),
           null,
